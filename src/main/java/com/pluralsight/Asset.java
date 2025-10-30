@@ -1,6 +1,6 @@
 package com.pluralsight;
 
-public class Asset {
+public abstract class Asset {
     protected String description;
     protected String dateAcquired;
     protected double originalCost;
@@ -31,7 +31,17 @@ public class Asset {
         this.originalCost = originalCost;
     }
 
-    public double getValue(){
-        return originalCost;
+    // abstract method now
+    public abstract double getValue();
+    // only worked when body of the method is removed
+
+    //when adding the abstract to the getvalue Method it doses not like it
+    //aslo tells me that it found two other classes it found the same Method at
+
+    //another way to move the getValue method to the subclass
+    protected double getAllValues(){
+        return getValue();
     }
+    //make a method to return the getValue it allows the subclass to access
 }
+
